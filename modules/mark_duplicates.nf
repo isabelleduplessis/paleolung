@@ -1,7 +1,7 @@
 process MARK_DUPLICATES {
     tag "$meta.sample"
-    label 'demand_2'
-    container 'community.wave.seqera.io/library/picard_samtools:42878316047c4b3f'
+    label 'demand_6'
+    container 'community.wave.seqera.io/library/picard_samtools:d4cc55472e9db565'
 
     input:
     tuple val(meta), path(sorted_bam)
@@ -15,6 +15,7 @@ process MARK_DUPLICATES {
     script:
     """
     mkdir -p picard_tmp
+    export JAVA_TOOL_OPTIONS="-Djava.io.tmpdir=\$PWD/picard_tmp"
     picard -Xmx${(task.memory.toGiga() - 2)}g MarkDuplicates \
         -I ${sorted_bam} \
         -O ${meta.sample}.dedup.bam \

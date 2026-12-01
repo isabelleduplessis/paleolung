@@ -1,7 +1,7 @@
 process FILTER_COMPLEXITY {
     tag "$meta.sample"
-    label 'demand_2'
-    container 'community.wave.seqera.io/library/bbmap:39.81--6de2cad4dc0eb52c'
+    label 'demand_1'
+    container 'community.wave.seqera.io/library/bbmap:40.06--a1a32441c3ccdc12'
 
     input:
     tuple val(meta), path(reads)
@@ -20,8 +20,7 @@ process FILTER_COMPLEXITY {
             out2=${meta.sample}.highC_R2.fastq.gz \
             entropy=0.90 \
             entropywindow=20 \
-            entropyk=5 \
-            threads=${task.cpus}
+            entropyk=5 threads=1
 
         """
     } else {
